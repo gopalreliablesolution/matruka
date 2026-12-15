@@ -64,8 +64,11 @@ if (process.env.NODE_ENV !== 'production') {
 // Serve local uploads from disk first, then fall back to MongoDB Media storage
 const uploadsPath = path.join(__dirname, 'uploads');
 app.use('/uploads', express.static(uploadsPath));
+app.use('/api/uploads', express.static(uploadsPath));
 app.use('/images', express.static(uploadsPath));
+app.use('/api/images', express.static(uploadsPath));
 app.get('/uploads/:filename', mediaCtrl.serveByFilename);
+app.get('/api/uploads/:filename', mediaCtrl.serveByFilename);
 
 // API Routes
 app.use('/api/v1/admin', adminRoutes);

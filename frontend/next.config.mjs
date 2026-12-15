@@ -16,6 +16,14 @@ const nextConfig = {
     ];
   },
   async rewrites() {
+    if (backendUrl.includes('matruka.alwaysdata.net')) {
+      return [
+        {
+          source: '/uploads/:path*',
+          destination: `${backendUrl}/api/uploads/:path*`,
+        },
+      ];
+    }
     return [
       {
         source: '/api/v1/:path*',
