@@ -33,9 +33,9 @@ interface HospitalLocationSectionProps {
 
 export default function HospitalLocationSection({
   initialLocations,
-  newsletterBadge = 'CLINIC INQUIRY',
-  newsletterTitle = 'Quick Clinic Inquiry',
-  newsletterSubtitle = 'Have a question about pregnancy care, OPD timings, or treatments? Send us an inquiry and our team will reach out.',
+  newsletterBadge = '',
+  newsletterTitle = '',
+  newsletterSubtitle = '',
   newsletterBtnText = 'Submit Inquiry',
 }: HospitalLocationSectionProps) {
   const [locations, setLocations] = useState<HospitalLocationData[]>(
@@ -134,20 +134,8 @@ export default function HospitalLocationSection({
     }
   };
 
-  const activeLocation = locations[0] || {
-    sectionTitle: 'Visit Our Clinic',
-    name: 'MatruKa — Complete Care for Her',
-    address: '303-306, Solaris Cure, Beside Ratnajyoti Apartment, VIP Road',
-    city: 'Surat',
-    state: 'Gujarat',
-    pincode: '395007',
-    days: 'Monday to Saturday',
-    hours: '10:00 AM to 1:00 PM | 5:00 PM to 7:00 PM (Sunday: 24*7 Emergency)',
-    phone: '7984882273',
-    email: 'info@matruka.in',
-    mapEmbedUrl:
-      'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3721.1557991965564!2d72.7797779759714!3d21.146200283737225!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be05307bdfbcdd7%3A0xe54e1f7481ba2aa6!2sSolaris%20Cure!5e0!3m2!1sen!2sin!4v1711200000000!5m2!1sen!2sin',
-  };
+  const activeLocation = locations[0] || null;
+  if (!activeLocation) return null;
 
   return (
     <section className="w-full py-12 sm:py-16 lg:py-20 bg-white border-t border-slate-100 font-sans relative overflow-hidden">
@@ -162,9 +150,11 @@ export default function HospitalLocationSection({
                     <MapPin size={12} className="shrink-0" />
                     <span>CLINIC HEADQUARTERS</span>
                   </span>
-                  <h2 className="text-xl sm:text-3xl lg:text-4xl font-bold font-heading text-[#1A2C30] leading-snug">
-                    {activeLocation.sectionTitle || 'Visit Our Clinic'}
-                  </h2>
+                  {activeLocation.sectionTitle?.trim() && (
+                    <h2 className="text-xl sm:text-3xl lg:text-4xl font-bold font-heading text-[#1A2C30] leading-snug">
+                      {activeLocation.sectionTitle}
+                    </h2>
+                  )}
                 </div>
 
                 <div className="flex items-center gap-2 self-start sm:self-auto rounded-full bg-emerald-50 px-3.5 py-1.5 text-xs font-bold text-emerald-700 border border-emerald-200">
@@ -189,9 +179,11 @@ export default function HospitalLocationSection({
                         <h3 className="text-xl md:text-2xl font-bold font-heading text-[#0496AC]">
                           {loc.name}
                         </h3>
-                        <span className="self-start md:self-auto inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">
-                          Surat, Gujarat
-                        </span>
+                        {(loc.city || loc.state) && (
+                          <span className="self-start md:self-auto inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">
+                            {[loc.city, loc.state].filter(Boolean).join(', ')}
+                          </span>
+                        )}
                       </div>
 
                       {/* Address */}

@@ -4,6 +4,9 @@ import { Video } from 'lucide-react';
 import { BACKEND_URL } from '@/lib/api';
 import MediaClient from '@/components/MediaClient';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export async function generateMetadata(): Promise<Metadata> {
   try {
     const res = await fetch(`${BACKEND_URL}/api/v1/public/pages/media`, { cache: 'no-store' });

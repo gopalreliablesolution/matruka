@@ -4,6 +4,9 @@ import { BACKEND_URL } from '@/lib/api';
 import GalleryClient from '@/components/GalleryClient';
 import type { Metadata } from 'next';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export const metadata: Metadata = {
   title: 'Hospital Gallery & Virtual Tour | Matruka Women’s Hospital Surat',
   description:

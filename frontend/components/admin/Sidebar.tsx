@@ -16,9 +16,16 @@ import { menuItems } from '@/lib/admin/menuConfig';
 interface SidebarProps {
   isOpen?: boolean;
   onClose?: () => void;
+  collapsed?: boolean;
+  onExpand?: () => void;
 }
 
-function SidebarContent({ isOpen = false, onClose }: SidebarProps) {
+function SidebarContent({
+  isOpen = false,
+  onClose,
+  collapsed = false,
+  onExpand,
+}: SidebarProps) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const { user, logout } = useAuth();
@@ -116,26 +123,46 @@ function SidebarContent({ isOpen = false, onClose }: SidebarProps) {
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-[999] flex h-screen w-64 flex-col border-r border-white/10 bg-primary text-white shadow-[8px_0_30px_rgba(6,106,116,0.16)] transition-transform duration-300 ease-out lg:translate-x-0 lg:shadow-none ${
-          isOpen ? 'translate-x-0' : '-translate-x-full'
-        }`}
+        className={`fixed inset-y-0 left-0 z-[999] flex h-screen w-64 flex-col border-r border-white/10 bg-primary text-white shadow-[8px_0_30px_rgba(6,106,116,0.16)] transition-all duration-300 ease-out lg:translate-x-0 lg:shadow-none ${
+          collapsed ? 'lg:w-20' : 'lg:w-64'
+        } ${isOpen ? 'translate-x-0' : '-translate-x-full'}`}
         aria-label="Admin navigation"
       >
-        <div className="flex h-16 shrink-0 items-center justify-between border-b border-white/10 px-5">
+        <div
+          className={`flex h-16 shrink-0 items-center border-b border-white/10 ${
+            collapsed ? 'justify-between px-5 lg:justify-center lg:px-3' : 'justify-between px-5'
+          }`}
+        >
           <Link
             href="/admin"
             onClick={closeMobileSidebar}
             className="flex items-center gap-2"
             aria-label="MatruKa admin dashboard"
           >
-            <Image
-              src="/logo-white.png"
-              alt="MatruKa - Complete Care for Her"
-              width={140}
-              height={38}
-              className="h-8 w-auto object-contain"
-              priority
-            />
+            {collapsed ? (
+              <>
+                <Image
+                  src="/logo-white.png"
+                  alt="MatruKa - Complete Care for Her"
+                  width={140}
+                  height={38}
+                  className="h-8 w-auto object-contain lg:hidden"
+                  priority
+                />
+                <span className="hidden h-9 w-9 items-center justify-center rounded-xl bg-white/15 font-heading text-base font-bold text-white ring-1 ring-white/20 lg:flex">
+                  M
+                </span>
+              </>
+            ) : (
+              <Image
+                src="/logo-white.png"
+                alt="MatruKa - Complete Care for Her"
+                width={140}
+                height={38}
+                className="h-8 w-auto object-contain"
+                priority
+              />
+            )}
           </Link>
           <button
             type="button"
@@ -148,7 +175,11 @@ function SidebarContent({ isOpen = false, onClose }: SidebarProps) {
         </div>
 
         <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-          <p className="mb-2 px-3 text-[10px] font-bold uppercase tracking-[0.2em] text-white/[0.45]">
+          <p
+            className={`mb-2 px-3 text-[10px] font-bold uppercase tracking-[0.2em] text-white/[0.45] ${
+              collapsed ? 'lg:hidden' : ''
+            }`}
+          >
             Workspace
           </p>
 
@@ -163,8 +194,11 @@ function SidebarContent({ isOpen = false, onClose }: SidebarProps) {
                   key={item.name}
                   href={item.href!}
                   onClick={closeMobileSidebar}
+                  title={collapsed ? item.name : undefined}
                   aria-current={isActive ? 'page' : undefined}
                   className={`group relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-all duration-200 ${
+                    collapsed ? 'lg:justify-center lg:px-0' : ''
+                  } ${
                     isActive
                       ? 'bg-white text-primary shadow-sm'
                       : 'text-white/[0.72] hover:bg-white/10 hover:text-white'
@@ -175,7 +209,7 @@ function SidebarContent({ isOpen = false, onClose }: SidebarProps) {
                     strokeWidth={isActive ? 2.3 : 2}
                     className={isActive ? 'text-primary' : 'text-white/[0.65] group-hover:text-white'}
                   />
-                  <span>{item.name}</span>
+                  <span className={collapsed ? 'lg:hidden' : ''}>{item.name}</span>
                 </Link>
               );
             }
@@ -190,9 +224,19 @@ function SidebarContent({ isOpen = false, onClose }: SidebarProps) {
               <div key={item.name} className="space-y-1">
                 <button
                   type="button"
-                  onClick={() => toggleMenu(item.name)}
+                  title={collapsed ? item.name : undefined}
+                  onClick={() => {
+                    if (collapsed && onExpand) {
+                      onExpand();
+                      setOpenMenus((prev) => (prev.includes(item.name) ? prev : [...prev, item.name]));
+                    } else {
+                      toggleMenu(item.name);
+                    }
+                  }}
                   aria-expanded={isOpen}
-                  className={`group flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium transition-all duration-200 ${
+                  className={`group flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium transition-all duration-200 ${
+                    collapsed ? 'lg:justify-center lg:px-0' : 'justify-between'
+                  } ${
                     hasActiveChild || isOpen
                       ? 'bg-white/10 text-white'
                       : 'text-white/[0.72] hover:bg-white/10 hover:text-white'
@@ -208,17 +252,23 @@ function SidebarContent({ isOpen = false, onClose }: SidebarProps) {
                           : 'text-white/[0.65] group-hover:text-white'
                       }
                     />
-                    {item.name}
+                    <span className={collapsed ? 'lg:hidden' : ''}>{item.name}</span>
                   </span>
-                  {isOpen ? (
-                    <ChevronDown size={15} className="text-white/60" />
-                  ) : (
-                    <ChevronRight size={15} className="text-white/50" />
-                  )}
+                  <span className={collapsed ? 'lg:hidden' : ''}>
+                    {isOpen ? (
+                      <ChevronDown size={15} className="text-white/60" />
+                    ) : (
+                      <ChevronRight size={15} className="text-white/50" />
+                    )}
+                  </span>
                 </button>
 
                 {isOpen && (
-                  <div className="ml-3 space-y-0.5 border-l border-white/[0.15] py-1 pl-3">
+                  <div
+                    className={`ml-3 space-y-0.5 border-l border-white/[0.15] py-1 pl-3 ${
+                      collapsed ? 'lg:hidden' : ''
+                    }`}
+                  >
                     {item.subLinks.map((subLink) => {
                       const isSubActive =
                         pathname === subLink.href ||
@@ -251,10 +301,13 @@ function SidebarContent({ isOpen = false, onClose }: SidebarProps) {
           <button
             type="button"
             onClick={logout}
-            className="flex w-full items-center gap-3 rounded-lg px-3.5 py-2.5 text-left text-sm font-medium text-red-200 transition hover:bg-red-500/20 hover:text-white"
+            title={collapsed ? 'Sign out' : undefined}
+            className={`flex w-full items-center gap-3 rounded-lg px-3.5 py-2.5 text-left text-sm font-medium text-red-200 transition hover:bg-red-500/20 hover:text-white ${
+              collapsed ? 'lg:justify-center lg:px-0' : ''
+            }`}
           >
             <LogOut size={18} />
-            <span>Sign out</span>
+            <span className={collapsed ? 'lg:hidden' : ''}>Sign out</span>
           </button>
         </div>
       </aside>

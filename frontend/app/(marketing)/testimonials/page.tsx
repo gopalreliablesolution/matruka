@@ -2,6 +2,9 @@ import React from 'react';
 import { MessageSquareQuote, Star } from 'lucide-react';
 import { BACKEND_URL } from '@/lib/api';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 async function getTestimonialsData() {
   try {
     const res = await fetch(`${BACKEND_URL}/api/v1/public/testimonials`, {

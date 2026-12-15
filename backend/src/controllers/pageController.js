@@ -48,22 +48,7 @@ All website content, clinical photography, doctor profiles, and graphics belong 
 exports.getAll = async (req, res) => {
   try {
     const pages = await Page.find().sort({ createdAt: -1 });
-
-    // Ensure legacy dummy seed content is auto-upgraded in response
-    const sanitized = pages.map((p) => {
-      const obj = p.toObject();
-      if (obj.slug === 'privacy-policy' && (!obj.content?.includes('Patient Confidentiality') || obj.content?.includes('purely informational updated'))) {
-        obj.heroSubtitle = obj.heroSubtitle || DEFAULT_PAGES['privacy-policy'].heroSubtitle;
-        obj.content = DEFAULT_PAGES['privacy-policy'].content;
-      }
-      if (obj.slug === 'terms' && (!obj.content?.includes('Website Scope') || obj.content?.includes('Clinic Consultations'))) {
-        obj.heroSubtitle = obj.heroSubtitle || DEFAULT_PAGES['terms'].heroSubtitle;
-        obj.content = DEFAULT_PAGES['terms'].content;
-      }
-      return obj;
-    });
-
-    res.json({ success: true, data: sanitized });
+    res.json({ success: true, data: pages });
   } catch (error) {
     res.status(500).json({ success: false, error: 'Failed to fetch pages' });
   }
@@ -71,20 +56,9 @@ exports.getAll = async (req, res) => {
 
 exports.getBySlug = async (req, res) => {
   try {
-    let page = await Page.findOne({ slug: req.params.slug });
+    const page = await Page.findOne({ slug: req.params.slug });
     if (!page) return res.status(404).json({ success: false, error: 'Page not found' });
-
-    const obj = page.toObject();
-    if (obj.slug === 'privacy-policy' && (!obj.content?.includes('Patient Confidentiality') || obj.content?.includes('purely informational updated'))) {
-      obj.heroSubtitle = obj.heroSubtitle || DEFAULT_PAGES['privacy-policy'].heroSubtitle;
-      obj.content = DEFAULT_PAGES['privacy-policy'].content;
-    }
-    if (obj.slug === 'terms' && (!obj.content?.includes('Website Scope') || obj.content?.includes('Clinic Consultations'))) {
-      obj.heroSubtitle = obj.heroSubtitle || DEFAULT_PAGES['terms'].heroSubtitle;
-      obj.content = DEFAULT_PAGES['terms'].content;
-    }
-
-    res.json({ success: true, data: obj });
+    res.json({ success: true, data: page });
   } catch (error) {
     res.status(500).json({ success: false, error: 'Failed to fetch page' });
   }
@@ -92,11 +66,23 @@ exports.getBySlug = async (req, res) => {
 
 exports.create = async (req, res) => {
   try {
-    const { title, heroTitle } = req.body;
-    if (!title || !heroTitle) return res.status(400).json({ success: false, error: 'Title and hero title are required' });
+    const { title } = req.body;
+    if (!title || !String(title).trim()) {
+      return res.status(400).json({ success: false, error: 'Page title is required' });
+    }
 
-    const slug = req.body.slug || title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-    const page = await Page.create({ ...req.body, slug });
+    const rawSlug = req.body.slug || String(title);
+    const slug = rawSlug
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9-]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+
+    if (!slug) {
+      return res.status(400).json({ success: false, error: 'A valid URL slug is required' });
+    }
+
+    const page = await Page.create({ ...req.body, title: String(title).trim(), slug });
 
     await ActivityLog.create({
       userId: req.user?._id?.toString() || 'admin',

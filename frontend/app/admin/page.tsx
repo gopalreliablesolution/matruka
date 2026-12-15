@@ -14,12 +14,9 @@ import {
   ArrowRight,
   Globe,
   Loader2,
-  CheckCircle2,
   Clock,
   MapPin,
   Phone,
-  Server,
-  Database,
   ExternalLink,
 } from 'lucide-react';
 import { adminApi } from '@/lib/api';
@@ -56,12 +53,6 @@ interface StatsData {
     description: string;
     timestamp: string;
   }>;
-  system: {
-    status: string;
-    db: string;
-    uptime: number;
-    nodeVersion: string;
-  };
 }
 
 const statusClasses: Record<string, string> = {
@@ -120,7 +111,6 @@ export default function AdminDashboardPage() {
     counts,
     recentAppointments = [],
     recentActivity = [],
-    system,
   } = stats || ({} as StatsData);
   const safeCounts = counts || ({} as StatsData['counts']);
 
@@ -195,10 +185,6 @@ export default function AdminDashboardPage() {
   const blogProgress = safeCounts.blogs?.total
     ? ((safeCounts.blogs?.published ?? 0) / safeCounts.blogs.total) * 100
     : 0;
-
-  const systemIsOnline =
-    String(system?.status || '').toLowerCase() === 'online' ||
-    String(system?.status || '').toLowerCase() === 'healthy';
 
   return (
     <div className="space-y-7 pb-10">
@@ -291,8 +277,8 @@ export default function AdminDashboardPage() {
         </div>
       </section>
 
-      <section className="grid grid-cols-1 gap-5 xl:grid-cols-12">
-        <div className="admin-card overflow-hidden xl:col-span-8">
+      <section className="grid grid-cols-1 gap-5">
+        <div className="admin-card overflow-hidden">
           <div className="flex items-center justify-between gap-4 border-b border-[#E7EDEF] px-5 py-4 sm:px-6">
             <div>
               <h2 className="font-heading text-lg font-bold text-[#1A2C30]">
@@ -378,93 +364,6 @@ export default function AdminDashboardPage() {
               ))}
             </div>
           )}
-        </div>
-
-        <div className="admin-card overflow-hidden xl:col-span-4">
-          <div className="border-b border-[#E7EDEF] px-5 py-4">
-            <div className="flex items-center justify-between gap-3">
-              <div>
-                <h2 className="font-heading text-lg font-bold text-[#1A2C30]">
-                  System Health
-                </h2>
-                <p className="mt-0.5 text-xs text-[#8AA3AD]">
-                  API and CMS infrastructure status.
-                </p>
-              </div>
-              <span
-                className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-bold ${
-                  systemIsOnline
-                    ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
-                    : 'border-amber-200 bg-amber-50 text-amber-700'
-                }`}
-              >
-                <span
-                  className={`h-1.5 w-1.5 rounded-full ${
-                    systemIsOnline ? 'bg-emerald-500' : 'bg-amber-500'
-                  }`}
-                />
-                {systemIsOnline ? 'Operational' : 'Check status'}
-              </span>
-            </div>
-          </div>
-
-          <div className="space-y-3 p-5">
-            <div className="flex items-center gap-3 rounded-xl border border-[#E7EDEF] bg-[#F8FAFB] p-3.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white text-primary shadow-sm">
-                <Server size={17} />
-              </span>
-              <div className="min-w-0 flex-1">
-                <p className="text-xs font-semibold text-[#344B53]">API Server</p>
-                <p className="mt-0.5 text-[10px] capitalize text-[#8AA3AD]">
-                  {system?.status || 'Status unavailable'}
-                </p>
-              </div>
-              <CheckCircle2
-                size={16}
-                className={systemIsOnline ? 'text-emerald-500' : 'text-amber-500'}
-              />
-            </div>
-
-            <div className="flex items-center gap-3 rounded-xl border border-[#E7EDEF] bg-[#F8FAFB] p-3.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white text-primary shadow-sm">
-                <Database size={17} />
-              </span>
-              <div className="min-w-0 flex-1">
-                <p className="text-xs font-semibold text-[#344B53]">Database</p>
-                <p className="mt-0.5 text-[10px] capitalize text-[#8AA3AD]">
-                  {system?.db || 'MongoDB'}
-                </p>
-              </div>
-              <CheckCircle2 size={16} className="text-emerald-500" />
-            </div>
-
-            <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-xl border border-[#E7EDEF] p-3">
-                <p className="text-[9px] font-bold uppercase tracking-wider text-[#8AA3AD]">
-                  Uptime
-                </p>
-                <p className="mt-1 text-sm font-bold text-[#344B53]">
-                  {system?.uptime ?? 0}%
-                </p>
-              </div>
-              <div className="rounded-xl border border-[#E7EDEF] p-3">
-                <p className="text-[9px] font-bold uppercase tracking-wider text-[#8AA3AD]">
-                  Runtime
-                </p>
-                <p className="mt-1 truncate text-sm font-bold text-[#344B53]">
-                  {system?.nodeVersion || 'Node'}
-                </p>
-              </div>
-            </div>
-
-            {/* <Link
-              href="/admin/backup"
-              className="flex items-center justify-between rounded-lg border border-[#D8E1E4] px-3.5 py-2.5 text-xs font-semibold text-[#4D636B] transition hover:border-primary/30 hover:bg-primary-light/15 hover:text-primary"
-            >
-              Open system controls
-              <ArrowRight size={14} />
-            </Link> */}
-          </div>
         </div>
       </section>
 

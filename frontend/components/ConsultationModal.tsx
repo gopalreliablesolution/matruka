@@ -55,11 +55,12 @@ export default function ConsultationModal({ settings }: ConsultationModalProps) 
   const isPopupActive = popup?.isActive !== undefined ? popup.isActive : true;
 
   // Header
+  const hasPopup = Boolean(popup);
   const showHeader = popup?.showHeader !== undefined ? popup.showHeader : true;
-  const clinicName = settings?.clinicName || 'MatruKa';
-  const tagline = settings?.tagline || 'Complete Care for Her';
-  const title = popup?.title || `${clinicName} Women’s Hospital`;
-  const subtitle = popup?.subtitle || `${tagline} • Surat`;
+  const clinicName = settings ? (settings.clinicName?.trim() || '') : 'MatruKa';
+  const tagline = settings ? (settings.tagline?.trim() || '') : 'Complete Care for Her';
+  const title = hasPopup ? (popup?.title?.trim() || '') : `${clinicName} Women’s Hospital`;
+  const subtitle = hasPopup ? (popup?.subtitle?.trim() || '') : `${tagline} • Surat`;
 
   // Image / Banner
   const showImage = Boolean(popup?.showImage && popup?.imageUrl);
@@ -67,36 +68,42 @@ export default function ConsultationModal({ settings }: ConsultationModalProps) 
 
   // Description
   const showDescription = popup?.showDescription !== undefined ? popup.showDescription : true;
-  const description =
-    popup?.description ||
-    `Welcome to ${clinicName}. For any clinical inquiries, maternity care, or emergency help, contact our care desk directly:`;
+  const description = hasPopup
+    ? (popup?.description?.trim() || '')
+    : `Welcome to ${clinicName}. For any clinical inquiries, maternity care, or emergency help, contact our care desk directly:`;
 
   // Quick Info (OPD & Address)
   const showInfo = popup?.showInfo !== undefined ? popup.showInfo : true;
   const showOpd = popup?.showOpd !== undefined ? popup.showOpd : true;
-  const opdTimings = popup?.opdText || settings?.opdTimings || '10:00 AM - 1:00 PM | 5:00 PM - 7:00 PM';
+  const opdTimings = hasPopup
+    ? (popup?.opdText?.trim() || '')
+    : (settings?.opdTimings?.trim() || '10:00 AM - 1:00 PM | 5:00 PM - 7:00 PM');
   const showAddress = popup?.showAddress !== undefined ? popup.showAddress : true;
-  const address = popup?.addressText || settings?.address || 'Solaris Cure, VIP Road, Surat';
+  const address = hasPopup
+    ? (popup?.addressText?.trim() || '')
+    : (settings?.address?.trim() || 'Solaris Cure, VIP Road, Surat');
 
   // Action Buttons
   const showWhatsapp = popup?.showWhatsapp !== undefined ? popup.showWhatsapp : true;
-  const whatsappLabel = popup?.whatsappText || 'Connect on WhatsApp';
-  const rawWhatsapp =
-    popup?.whatsappNumber?.replace(/\D/g, '') ||
-    settings?.whatsappNumber?.replace(/\D/g, '') ||
-    (settings?.appointmentPhone
-      ? settings.appointmentPhone.startsWith('91')
-        ? settings.appointmentPhone
-        : `91${settings.appointmentPhone}`
-      : '917984882273');
-  const whatsappNumber = rawWhatsapp.startsWith('91') ? rawWhatsapp : `91${rawWhatsapp}`;
-  const whatsappMessage =
-    popup?.whatsappMessage ||
-    `Hello ${clinicName}, I would like to inquire regarding clinic consultation and facilities.`;
+  const whatsappLabel = hasPopup ? (popup?.whatsappText?.trim() || '') : 'Connect on WhatsApp';
+  const rawWhatsapp = hasPopup
+    ? (popup?.whatsappNumber?.replace(/\D/g, '') || '')
+    : (settings?.whatsappNumber?.replace(/\D/g, '') ||
+      (settings?.appointmentPhone
+        ? settings.appointmentPhone.startsWith('91')
+          ? settings.appointmentPhone
+          : `91${settings.appointmentPhone}`
+        : '917984882273'));
+  const whatsappNumber = rawWhatsapp ? (rawWhatsapp.startsWith('91') ? rawWhatsapp : `91${rawWhatsapp}`) : '';
+  const whatsappMessage = hasPopup
+    ? (popup?.whatsappMessage?.trim() || '')
+    : `Hello ${clinicName}, I would like to inquire regarding clinic consultation and facilities.`;
 
   const showCall = popup?.showCall !== undefined ? popup.showCall : true;
-  const callLabel = popup?.callText || 'Call Helpline';
-  const callPhone = popup?.callNumber || settings?.appointmentPhone || '7984882273';
+  const callLabel = hasPopup ? (popup?.callText?.trim() || '') : 'Call Helpline';
+  const callPhone = hasPopup
+    ? (popup?.callNumber?.trim() || '')
+    : (settings?.appointmentPhone?.trim() || '7984882273');
 
   // Dismiss / Delay
   const showDismiss = popup?.showDismiss !== undefined ? popup.showDismiss : true;

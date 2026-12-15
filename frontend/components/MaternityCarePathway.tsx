@@ -26,73 +26,6 @@ export interface CareStage {
   badge: string;
 }
 
-const DEFAULT_STAGES: CareStage[] = [
-  {
-    step: '01',
-    stageName: 'Pre-Conception & Planning',
-    duration: 'Before Pregnancy',
-    headline: 'Building a Strong, Healthy Foundation for Conception',
-    description:
-      'Evidence-based pre-pregnancy health screening, ovulation follicular tracking, rubella/thalassemia screening, and preconception nutritional guidance led directly by Dr. Kairavi Yagnik & Dr. Rut Shah.',
-    highlights: [
-      'Pre-pregnancy wellness & fertility evaluation',
-      'Follicular tracking & ovulation monitoring',
-      'Genetic & thyroid/HbA1c screening',
-      'Personalized dietary & lifestyle counseling',
-    ],
-    recommendedScans: 'Pelvic Baseline Ultrasound',
-    badge: 'Planning Stage',
-  },
-  {
-    step: '02',
-    stageName: 'Antenatal Care (Trimesters 1, 2 & 3)',
-    duration: 'Weeks 1 to 36',
-    headline: 'Continuous Clinical Monitoring for Mother and Baby',
-    description:
-      'Regular comprehensive check-ups, high-risk pregnancy stratification, early pregnancy scans, anomaly detection, and growth Doppler tracking in our in-clinic FOGSI-certified sonography suite.',
-    highlights: [
-      'Monthly doctor consultations & routine blood monitoring',
-      'FOGSI Certified 1st & 2nd trimester sonography',
-      'Gestational diabetes & hypertension prevention',
-      'Trimester wellness, yoga & birth education',
-    ],
-    recommendedScans: 'NT Scan, Anomaly Scan, Color Doppler',
-    badge: 'Maternity Journey',
-  },
-  {
-    step: '03',
-    stageName: 'Painless Labor & Safe Delivery',
-    duration: 'Weeks 37 to 40+',
-    headline: 'Empowered, Gentle, and Scientifically Supported Childbirth',
-    description:
-      'Patient-centric labor suites designed for comfort. We specialize in encouraging natural normal deliveries, offering 24x7 epidural painless delivery, continuous CTG fetal heart monitoring, and swift emergency LSCS readiness.',
-    highlights: [
-      'Painless vaginal delivery with 24x7 anaesthesia support',
-      'Active labour companion-friendly private suites',
-      'Continuous electronic fetal heart (CTG) monitoring',
-      'Emergency modular OT & sterile surgical readiness',
-    ],
-    recommendedScans: 'Fetal Biophysical Profile & Growth Scan',
-    badge: 'Birth Day Care',
-  },
-  {
-    step: '04',
-    stageName: 'Postnatal & Lactation Care',
-    duration: 'First 6 Weeks & Beyond',
-    headline: 'Compassionate Care for Mother’s Healing & Newborn Bonding',
-    description:
-      'Comprehensive postpartum follow-ups focusing on maternal surgical wound healing, pelvic floor recovery, breast engorgement prevention, newborn feeding, and emotional wellbeing.',
-    highlights: [
-      'One-on-one certified lactation support & guidance',
-      'Post-delivery wound care & pelvic muscle recovery',
-      'Postpartum depression screening & emotional care',
-      'Contraception & family planning counseling',
-    ],
-    recommendedScans: 'Pelvic Recovery Scan (if required)',
-    badge: 'Mother & Baby',
-  },
-];
-
 interface MaternityCarePathwayProps {
   badgeText?: string;
   title?: string;
@@ -102,38 +35,47 @@ interface MaternityCarePathwayProps {
 }
 
 export default function MaternityCarePathway({
-  badgeText = 'MATERNITY JOURNEY ROADMAP',
-  title = 'Your Pathway to Motherhood — Complete Care at Every Step',
-  subtitle = 'A structured, joyful, and medically rigorous continuum of care from pre-conception planning to comfortable delivery and postnatal recovery.',
-  stages = DEFAULT_STAGES,
-  phone = '7984882273',
+  badgeText = '',
+  title = '',
+  subtitle = '',
+  stages = [],
+  phone = '',
 }: MaternityCarePathwayProps) {
   const [activeTab, setActiveTab] = useState(0);
-  const safeStages = Array.isArray(stages) && stages.length > 0 ? stages : DEFAULT_STAGES;
-  const activeStage = safeStages[activeTab] || safeStages[0] || DEFAULT_STAGES[0];
-  const activeHighlights =
-    Array.isArray(activeStage?.highlights) && activeStage.highlights.length > 0
-      ? activeStage.highlights
-      : DEFAULT_STAGES[activeTab]?.highlights || DEFAULT_STAGES[0].highlights;
+  const safeStages = Array.isArray(stages) ? stages : [];
+  if (safeStages.length === 0) return null;
+
+  const activeStage = safeStages[activeTab] || safeStages[0];
+  const activeHighlights = Array.isArray(activeStage?.highlights)
+    ? activeStage.highlights.filter((h) => h && h.trim() !== '')
+    : [];
 
   return (
     <section className="py-12 sm:py-16 lg:py-20 bg-gradient-to-b from-white via-teal-50/25 to-white border-t border-slate-100 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <ScrollReveal animation="fade-up" duration={600}>
-          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-            <span className="inline-flex items-center gap-1.5 sm:gap-2 max-w-full text-xs font-bold uppercase tracking-wide sm:tracking-wider text-brand-teal-700 bg-brand-teal-50 px-2.5 sm:px-3 py-1 rounded-md leading-snug">
-              <Baby className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-brand-teal-600 shrink-0" />
-              <span>{badgeText}</span>
-            </span>
-            <h2 className="text-xl sm:text-3xl lg:text-4xl font-bold font-heading text-brand-slate-900 mt-2 leading-snug">
-              {title}
-            </h2>
-            <p className="text-xs sm:text-base text-slate-600 mt-2 leading-relaxed">
-              {subtitle}
-            </p>
-          </div>
-        </ScrollReveal>
+        {(badgeText?.trim() || title?.trim() || subtitle?.trim()) && (
+          <ScrollReveal animation="fade-up" duration={600}>
+            <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+              {badgeText?.trim() && (
+                <span className="inline-flex items-center gap-1.5 sm:gap-2 max-w-full text-xs font-bold uppercase tracking-wide sm:tracking-wider text-brand-teal-700 bg-brand-teal-50 px-2.5 sm:px-3 py-1 rounded-md leading-snug">
+                  <Baby className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-brand-teal-600 shrink-0" />
+                  <span>{badgeText}</span>
+                </span>
+              )}
+              {title?.trim() && (
+                <h2 className="text-xl sm:text-3xl lg:text-4xl font-bold font-heading text-brand-slate-900 mt-2 leading-snug">
+                  {title}
+                </h2>
+              )}
+              {subtitle?.trim() && (
+                <p className="text-xs sm:text-base text-slate-600 mt-2 leading-relaxed">
+                  {subtitle}
+                </p>
+              )}
+            </div>
+          </ScrollReveal>
+        )}
 
         {/* 4-Step Interactive Nav Tabs */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6 sm:mb-8">

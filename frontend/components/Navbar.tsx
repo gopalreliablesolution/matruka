@@ -134,7 +134,7 @@ export default function Navbar({ settings, menus, services }: NavbarProps) {
   const pathname = usePathname();
   const navContainerRef = useRef<HTMLDivElement>(null);
 
-  const phone = settings?.appointmentPhone || '7984882273';
+  const phone = settings ? (settings.appointmentPhone?.trim() || '') : '7984882273';
   const navLogo = (settings?.logoUrl && settings.logoUrl.trim()) ? resolveImageUrl(settings.logoUrl) : '/logo.png';
 
   const getParentIdStr = (item: MenuItemData): string | null => {

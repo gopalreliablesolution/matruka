@@ -288,13 +288,17 @@ function AdminSettingsContent() {
     }
   };
 
+  const isPopupPage = activeTab === 'popup';
+
   return (
     <div className="space-y-6 pb-12">
       <AdminPageHeader
-        title="Clinic & Website Settings"
-        description="Configure clinic identity, verified contact details, OPD timings, website pop-up modal, and SEO defaults."
-        icon={Settings}
-        breadcrumb={[{ label: 'Hospital Settings & Hours' }]}
+        title={isPopupPage ? 'Pop-up Modal Settings' : 'Hospital Settings & Hours'}
+        description={
+          isPopupPage
+            ? 'Configure the welcome announcement pop-up modal shown to website visitors.'
+            : 'Configure clinic identity, verified contact details, OPD timings, social profiles, and SEO defaults.'
+        }
         actions={
           <button
             type="button"
@@ -303,62 +307,46 @@ function AdminSettingsContent() {
             className="admin-btn-primary"
           >
             {saving ? <Loader2 size={18} className="animate-spin" /> : <Save size={18} />}
-            <span>{saving ? 'Updating...' : 'Save All Settings'}</span>
+            <span>{saving ? 'Updating...' : isPopupPage ? 'Save Pop-up Settings' : 'Save Settings'}</span>
           </button>
         }
       />
 
-      {/* Tabs */}
-      <div className="flex flex-wrap sm:flex-nowrap border-b border-gray-200 gap-1 sm:gap-2 overflow-x-auto pb-0.5">
-        {[
-          { key: 'general', label: 'General Identity', icon: Globe },
-          { key: 'contact', label: 'Contact & Address', icon: MapPin },
-          { key: 'timings', label: 'OPD & Emergency Hours', icon: Clock },
-          {
-            key: 'popup',
-            label: 'Pop-up Modal',
-            icon: MessageSquare,
-            badge: formData.popup?.isActive ? 'Active' : 'Disabled',
-          },
-          { key: 'seo', label: 'SEO Defaults', icon: Search },
-          { key: 'social', label: 'Social Profiles', icon: Share2 },
-        ].map((tab) => {
-          const Icon = tab.icon;
-          const isActive = activeTab === tab.key;
-          return (
-            <button
-              key={tab.key}
-              type="button"
-              onClick={() => {
-                setActiveTab(tab.key as any);
-                router.replace(
-                  tab.key === 'general' ? '/admin/settings' : `/admin/settings?tab=${tab.key}`,
-                  { scroll: false }
-                );
-              }}
-              className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 sm:py-3 font-semibold text-xs sm:text-sm border-b-2 transition whitespace-nowrap shrink-0 ${
-                isActive
-                  ? 'border-primary text-primary bg-primary-light/15 rounded-t-lg'
-                  : 'border-transparent text-gray-500 hover:text-gray-900'
-              }`}
-            >
-              <Icon size={16} />
-              <span>{tab.label}</span>
-              {tab.badge && (
-                <span
-                  className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                    tab.badge === 'Active'
-                      ? 'bg-emerald-100 text-emerald-700'
-                      : 'bg-gray-100 text-gray-500'
-                  }`}
-                >
-                  {tab.badge}
-                </span>
-              )}
-            </button>
-          );
-        })}
-      </div>
+      {/* Tabs (shown only on Hospital Settings & Hours, hidden on dedicated Pop-up Modal page) */}
+      {!isPopupPage && (
+        <div className="flex flex-wrap sm:flex-nowrap border-b border-gray-200 gap-1 sm:gap-2 overflow-x-auto pb-0.5">
+          {[
+            { key: 'general', label: 'General Identity', icon: Globe },
+            { key: 'contact', label: 'Contact & Hours', icon: MapPin },
+            { key: 'social', label: 'Social Profiles', icon: Share2 },
+            { key: 'seo', label: 'SEO Defaults', icon: Search },
+          ].map((tab) => {
+            const Icon = tab.icon;
+            const isActive = activeTab === tab.key || (tab.key === 'contact' && activeTab === 'timings');
+            return (
+              <button
+                key={tab.key}
+                type="button"
+                onClick={() => {
+                  setActiveTab(tab.key as any);
+                  router.replace(
+                    tab.key === 'general' ? '/admin/settings' : `/admin/settings?tab=${tab.key}`,
+                    { scroll: false }
+                  );
+                }}
+                className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 sm:py-3 font-semibold text-xs sm:text-sm border-b-2 transition whitespace-nowrap shrink-0 ${
+                  isActive
+                    ? 'border-primary text-primary bg-primary-light/15 rounded-t-lg'
+                    : 'border-transparent text-gray-500 hover:text-gray-900'
+                }`}
+              >
+                <Icon size={16} />
+                <span>{tab.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       {loading ? (
         <div className="p-16 flex flex-col items-center justify-center gap-3">
@@ -553,10 +541,10 @@ function AdminSettingsContent() {
             </div>
           )}
 
-          {/* Timings Tab */}
-          {activeTab === 'timings' && (
-            <div className="space-y-4">
-              <h2 className="text-base font-bold text-gray-900 border-b border-gray-100 pb-3">OPD & Consultation Hours</h2>
+          {/* Timings Section (included in Contact & Hours) */}
+          {(activeTab === 'contact' || activeTab === 'timings') && (
+            <div className="space-y-4 pt-6 border-t border-gray-100">
+              <h2 className="text-base font-bold text-gray-900 border-b border-gray-100 pb-3">OPD &amp; Emergency Hours</h2>
               <div>
                 <label className="block text-xs font-semibold text-gray-700 mb-1">OPD Consultation Hours (Mon - Sat)</label>
                 <input

@@ -36,7 +36,26 @@ function LayoutContent({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const { user, loading } = useAuth();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const isLoginPage = pathname === '/admin/login' || pathname === '/admin/login/';
+
+  useEffect(() => {
+    try {
+      if (localStorage.getItem('matruka_sidebar_collapsed') === 'true') {
+        setSidebarCollapsed(true);
+      }
+    } catch {}
+  }, []);
+
+  const handleToggleCollapse = () => {
+    setSidebarCollapsed((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem('matruka_sidebar_collapsed', String(next));
+      } catch {}
+      return next;
+    });
+  };
 
   const pageTitle = useMemo(() => {
     if (pathname === '/admin' || pathname === '/admin/') return 'Dashboard';
@@ -82,11 +101,27 @@ function LayoutContent({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="admin-shell min-h-screen">
-      <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+      <Sidebar
+        isOpen={sidebarOpen}
+        onClose={() => setSidebarOpen(false)}
+        collapsed={sidebarCollapsed}
+        onExpand={() => {
+          setSidebarCollapsed(false);
+          try {
+            localStorage.setItem('matruka_sidebar_collapsed', 'false');
+          } catch {}
+        }}
+      />
 
-      <div className="min-w-0 lg:pl-64">
+      <div
+        className={`min-w-0 transition-[padding] duration-300 ease-out ${
+          sidebarCollapsed ? 'lg:pl-20' : 'lg:pl-64'
+        }`}
+      >
         <AdminHeader
           onToggleSidebar={() => setSidebarOpen((open) => !open)}
+          onToggleCollapse={handleToggleCollapse}
+          sidebarCollapsed={sidebarCollapsed}
           title={pageTitle}
           subtitle="MatruKa CMS administration"
         />

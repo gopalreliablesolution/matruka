@@ -5,6 +5,9 @@ import { Stethoscope, Clock, Phone, Award, CheckCircle2, ArrowLeft, ArrowRight, 
 import { BACKEND_URL } from '@/lib/api';
 import DoctorAvatar from '@/components/DoctorAvatar';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 async function getDoctorDetail(slug: string) {
   try {
     const res = await fetch(`${BACKEND_URL}/api/v1/public/doctors/${slug}`, {

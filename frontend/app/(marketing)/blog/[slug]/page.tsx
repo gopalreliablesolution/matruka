@@ -6,6 +6,9 @@ import { BACKEND_URL, resolveImageUrl } from '@/lib/api';
 import SafeImage from '@/components/SafeImage';
 import { parseBlogItem } from '@/lib/blogUtils';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 async function getBlogDetail(slug: string) {
   try {
     const res = await fetch(`${BACKEND_URL}/api/v1/public/blogs/${slug}`, {

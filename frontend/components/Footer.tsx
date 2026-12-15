@@ -73,28 +73,32 @@ interface FooterProps {
 }
 
 export default function Footer({ settings, footerMenus, services }: FooterProps) {
-  // Dynamic Clinic Details
-  const clinicName = settings?.clinicName || 'MatruKa';
-  const tagline = settings?.tagline || 'Complete Care for Her';
-  const phone = settings?.appointmentPhone || '7984882273';
-  const emergencyPhone = settings?.emergencyPhone || phone;
-  const whatsappNumber =
-    settings?.whatsappNumber?.replace(/\D/g, '') ||
-    (phone ? (phone.startsWith('91') ? phone : `91${phone}`) : '917984882273');
-  const email = settings?.email || 'info@matruka.in';
-  const address =
-    settings?.address ||
-    '303-306, Solaris Cure, Besides Ratnajyoti Apartment, VIP Road, Surat - 395007';
-  const opdTimings =
-    settings?.opdTimings || '10:00 AM - 1:00 PM | 5:00 PM - 7:00 PM (Monday to Saturday)';
-  const copyrightText =
-    settings?.copyrightText ||
-    `© ${new Date().getFullYear()} ${clinicName} — ${tagline}. All rights reserved.`;
+  // Dynamic Clinic Details (Empty field = hidden)
+  const hasSettings = Boolean(settings);
+  const clinicName = hasSettings ? (settings?.clinicName?.trim() || '') : 'MatruKa';
+  const tagline = hasSettings ? (settings?.tagline?.trim() || '') : 'Complete Care for Her';
+  const phone = hasSettings ? (settings?.appointmentPhone?.trim() || '') : '7984882273';
+  const emergencyPhone = hasSettings ? (settings?.emergencyPhone?.trim() || phone) : phone;
+  const whatsappNumber = hasSettings
+    ? (settings?.whatsappNumber?.replace(/\D/g, '') || '')
+    : (phone ? (phone.startsWith('91') ? phone : `91${phone}`) : '');
+  const email = hasSettings ? (settings?.email?.trim() || '') : 'info@matruka.in';
+  const address = hasSettings
+    ? (settings?.address?.trim() || '')
+    : '303-306, Solaris Cure, Besides Ratnajyoti Apartment, VIP Road, Surat - 395007';
+  const opdTimings = hasSettings
+    ? (settings?.opdTimings?.trim() || '')
+    : '10:00 AM - 1:00 PM | 5:00 PM - 7:00 PM (Monday to Saturday)';
+  const copyrightText = hasSettings
+    ? (settings?.copyrightText?.trim() || '')
+    : `© ${new Date().getFullYear()} ${clinicName || 'MatruKa'}${tagline ? ` — ${tagline}` : ''}. All rights reserved.`;
 
   const mapUrl =
     settings?.googleMapsDirectionsUrl && settings.googleMapsDirectionsUrl.trim()
-      ? settings.googleMapsDirectionsUrl
-      : `https://maps.google.com/?q=${encodeURIComponent(address)}`;
+      ? settings.googleMapsDirectionsUrl.trim()
+      : address
+      ? `https://maps.google.com/?q=${encodeURIComponent(address)}`
+      : '';
 
   const footerLogo =
     settings?.logoWhiteUrl && settings.logoWhiteUrl.trim()
@@ -122,35 +126,27 @@ export default function Footer({ settings, footerMenus, services }: FooterProps)
     }
   };
 
-  // Dynamic Social Links (Render only configured platforms, or standard fallback)
+  // Dynamic Social Links (Render only configured platforms)
   const social = settings?.socialLinks || {};
-  const hasCustomSocial = Boolean(
-    social.facebook?.trim() ||
-      social.instagram?.trim() ||
-      social.youtube?.trim() ||
-      social.linkedin?.trim() ||
-      social.twitter?.trim()
-  );
-
   const allSocialPlatforms = [
     {
       name: 'Instagram',
-      href: social.instagram?.trim() || (hasCustomSocial ? '' : 'https://instagram.com/matruka_surat'),
+      href: social.instagram?.trim() || '',
       icon: Instagram,
     },
     {
       name: 'Facebook',
-      href: social.facebook?.trim() || (hasCustomSocial ? '' : 'https://facebook.com/matrukasurat'),
+      href: social.facebook?.trim() || '',
       icon: Facebook,
     },
     {
       name: 'YouTube',
-      href: social.youtube?.trim() || (hasCustomSocial ? '' : 'https://youtube.com'),
+      href: social.youtube?.trim() || '',
       icon: Youtube,
     },
     {
       name: 'LinkedIn',
-      href: social.linkedin?.trim() || (hasCustomSocial ? '' : 'https://linkedin.com'),
+      href: social.linkedin?.trim() || '',
       icon: Linkedin,
     },
     {
@@ -369,9 +365,6 @@ export default function Footer({ settings, footerMenus, services }: FooterProps)
                       <Phone size={16} className="text-[#F7CE6E] mt-0.5 shrink-0" />
                       <div>
                         <span className="font-semibold text-white">+91 {phone}</span>
-                        <span className="block text-xs text-white/75 tracking-wider font-semibold uppercase mt-0.5">
-                          [ONLINE-CONSULTATION]
-                        </span>
                       </div>
                     </a>
                   </div>

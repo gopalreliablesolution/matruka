@@ -146,32 +146,37 @@ function renderFormattedContent(content: string) {
 
 export default async function TermsPage() {
   const pageData = await getTermsPageData();
-  const content = (pageData?.content && pageData.content.trim()) || DEFAULT_TERMS_CONTENT;
-  const heroSubtitle = pageData?.heroSubtitle?.trim();
+  const heroTitle = pageData ? (pageData.heroTitle?.trim() || '') : 'Terms and Conditions';
+  const heroSubtitle = pageData ? (pageData.heroSubtitle?.trim() || '') : '';
+  const content = pageData ? (pageData.content?.trim() || '') : DEFAULT_TERMS_CONTENT;
 
   return (
     <div className="bg-white min-h-screen">
       {/* Hero Banner with Matruka Signature Teal Gradient */}
-      <section className="bg-gradient-to-r from-[#0496AC] via-[#037A8C] to-[#025E6C] text-white py-12 sm:py-16 px-4 sm:px-6 relative overflow-hidden">
-        {/* Subtle decorative glow */}
-        <div className="absolute -top-16 -right-16 w-52 h-52 bg-white/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-16 -left-16 w-52 h-52 bg-[#F7CE6E]/15 rounded-full blur-3xl pointer-events-none" />
+      {(heroTitle || heroSubtitle) && (
+        <section className="bg-gradient-to-r from-[#0496AC] via-[#037A8C] to-[#025E6C] text-white py-12 sm:py-16 px-4 sm:px-6 relative overflow-hidden">
+          {/* Subtle decorative glow */}
+          <div className="absolute -top-16 -right-16 w-52 h-52 bg-white/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -bottom-16 -left-16 w-52 h-52 bg-[#F7CE6E]/15 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="max-w-4xl mx-auto text-center relative z-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 text-white text-xs font-semibold uppercase tracking-wider mb-3 shadow-xs">
-            <FileText className="w-4 h-4 text-[#F7CE6E]" />
-            <span>Legal Notice &amp; Terms</span>
+          <div className="max-w-4xl mx-auto text-center relative z-10">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 text-white text-xs font-semibold uppercase tracking-wider mb-3 shadow-xs">
+              <FileText className="w-4 h-4 text-[#F7CE6E]" />
+              <span>Legal Notice &amp; Terms</span>
+            </div>
+            {heroTitle && (
+              <h1 className="text-2xl sm:text-4xl lg:text-5xl font-bold font-heading mb-3 tracking-tight">
+                {heroTitle}
+              </h1>
+            )}
+            {heroSubtitle ? (
+              <p className="text-white/90 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+                {heroSubtitle}
+              </p>
+            ) : null}
           </div>
-          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-bold font-heading mb-3 tracking-tight">
-            {pageData?.heroTitle || 'Terms and Conditions'}
-          </h1>
-          {heroSubtitle ? (
-            <p className="text-white/90 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-              {heroSubtitle}
-            </p>
-          ) : null}
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Content Container */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
@@ -185,22 +190,11 @@ export default async function TermsPage() {
           </Link>
         </div>
 
-        {/* Disclaimer Callout */}
-        <div className="bg-amber-50 border-l-4 border-amber-500 p-5 rounded-r-2xl mb-8 flex items-start gap-3 shadow-xs">
-          <AlertCircle className="w-6 h-6 text-amber-600 shrink-0 mt-0.5" />
-          <div>
-            <h3 className="font-semibold text-amber-900 text-sm sm:text-base">Medical Disclaimer</h3>
-            <p className="text-xs sm:text-sm text-amber-800 mt-1 leading-relaxed">
-              The content provided on this website is for informational and educational awareness only. It is not
-              intended as a substitute for professional clinical medical advice, formal diagnosis, or individualized
-              treatment plans. Always seek the advice of our qualified obstetricians and gynaecologists in person.
-            </p>
-          </div>
-        </div>
-
-        <article className="max-w-none leading-relaxed">
-          {renderFormattedContent(content)}
-        </article>
+        {content && (
+          <article className="max-w-none leading-relaxed">
+            {renderFormattedContent(content)}
+          </article>
+        )}
       </section>
     </div>
   );

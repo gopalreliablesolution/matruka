@@ -143,32 +143,37 @@ function renderFormattedContent(content: string) {
 
 export default async function PrivacyPolicyPage() {
   const pageData = await getPrivacyPolicyData();
-  const content = (pageData?.content && pageData.content.trim()) || DEFAULT_PRIVACY_CONTENT;
-  const heroSubtitle = pageData?.heroSubtitle?.trim();
+  const heroTitle = pageData ? (pageData.heroTitle?.trim() || '') : 'Privacy Policy';
+  const heroSubtitle = pageData ? (pageData.heroSubtitle?.trim() || '') : '';
+  const content = pageData ? (pageData.content?.trim() || '') : DEFAULT_PRIVACY_CONTENT;
 
   return (
     <div className="bg-white min-h-screen">
       {/* Hero Banner with Matruka Signature Teal Gradient */}
-      <section className="bg-gradient-to-r from-[#0496AC] via-[#037A8C] to-[#025E6C] text-white py-12 sm:py-16 px-4 sm:px-6 relative overflow-hidden">
-        {/* Subtle decorative glow */}
-        <div className="absolute -top-16 -right-16 w-52 h-52 bg-white/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-16 -left-16 w-52 h-52 bg-[#F7CE6E]/15 rounded-full blur-3xl pointer-events-none" />
+      {(heroTitle || heroSubtitle) && (
+        <section className="bg-gradient-to-r from-[#0496AC] via-[#037A8C] to-[#025E6C] text-white py-12 sm:py-16 px-4 sm:px-6 relative overflow-hidden">
+          {/* Subtle decorative glow */}
+          <div className="absolute -top-16 -right-16 w-52 h-52 bg-white/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -bottom-16 -left-16 w-52 h-52 bg-[#F7CE6E]/15 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="max-w-4xl mx-auto text-center relative z-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 text-white text-xs font-semibold uppercase tracking-wider mb-3 shadow-xs">
-            <ShieldCheck className="w-4 h-4 text-[#F7CE6E]" />
-            <span>Legal &amp; Privacy</span>
+          <div className="max-w-4xl mx-auto text-center relative z-10">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 text-white text-xs font-semibold uppercase tracking-wider mb-3 shadow-xs">
+              <ShieldCheck className="w-4 h-4 text-[#F7CE6E]" />
+              <span>Legal &amp; Privacy</span>
+            </div>
+            {heroTitle && (
+              <h1 className="text-2xl sm:text-4xl lg:text-5xl font-bold font-heading mb-3 tracking-tight">
+                {heroTitle}
+              </h1>
+            )}
+            {heroSubtitle ? (
+              <p className="text-white/90 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+                {heroSubtitle}
+              </p>
+            ) : null}
           </div>
-          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-bold font-heading mb-3 tracking-tight">
-            {pageData?.heroTitle || 'Privacy Policy'}
-          </h1>
-          {heroSubtitle ? (
-            <p className="text-white/90 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-              {heroSubtitle}
-            </p>
-          ) : null}
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Content Container */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
@@ -182,9 +187,11 @@ export default async function PrivacyPolicyPage() {
           </Link>
         </div>
 
-        <article className="max-w-none leading-relaxed">
-          {renderFormattedContent(content)}
-        </article>
+        {content && (
+          <article className="max-w-none leading-relaxed">
+            {renderFormattedContent(content)}
+          </article>
+        )}
       </section>
     </div>
   );

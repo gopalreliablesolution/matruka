@@ -11,6 +11,9 @@ import MaternityCarePathway from '@/components/MaternityCarePathway';
 import GalleryPreviewSection from '@/components/GalleryPreviewSection';
 import LatestBlogsSection from '@/components/LatestBlogsSection';
 import DoctorAvatar from '@/components/DoctorAvatar';
+
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 import {
   Phone,
   Clock,
@@ -71,11 +74,11 @@ export default async function HomePage() {
   const faqs = data?.faqs || [];
   const hospitalLocations = data?.hospitalLocations || [];
 
-  const phone = settings.appointmentPhone || '7984882273';
-  const emergencyPhone = settings.emergencyPhone || phone;
-  const whatsappNumber = settings.whatsappNumber || '917984882273';
-  const opdTimings = settings.opdTimings || '10:00 AM - 1:00 PM | 5:00 PM - 7:00 PM (Monday to Saturday)';
-  const emergencyHours = settings.emergencyHours || 'Round-the-clock emergency support for obstetric labour & acute gynaecology:';
+  const phone = settings.appointmentPhone?.trim() || '';
+  const emergencyPhone = settings.emergencyPhone?.trim() || phone;
+  const whatsappNumber = settings.whatsappNumber?.trim() || '';
+  const opdTimings = settings.opdTimings?.trim() || '';
+  const emergencyHours = settings.emergencyHours?.trim() || '';
 
   const isSectionEnabled = (key: string) => {
     if (!sections.length) return true;
@@ -85,12 +88,14 @@ export default async function HomePage() {
 
   const getSectionTitle = (key: string, defaultTitle: string) => {
     const sec = sections.find((s: any) => s.sectionKey === key);
-    return sec?.title || defaultTitle;
+    if (sec) return sec.title?.trim() || '';
+    return defaultTitle;
   };
 
   const getSectionSubtitle = (key: string, defaultSub: string) => {
     const sec = sections.find((s: any) => s.sectionKey === key);
-    return sec?.subtitle || defaultSub;
+    if (sec) return sec.subtitle?.trim() || '';
+    return defaultSub;
   };
 
   const aboutSection = sections.find((s: any) => s.sectionKey === 'about_clinic');
@@ -109,8 +114,8 @@ export default async function HomePage() {
   const contactSection = sections.find((s: any) => s.sectionKey === 'location_contact');
   const faqsSection = sections.find((s: any) => s.sectionKey === 'faqs');
 
-  const aboutFeatures = (aboutSettings.features && aboutSettings.features.length > 0)
-    ? aboutSettings.features
+  const aboutFeatures = Array.isArray(aboutSettings.features)
+    ? aboutSettings.features.filter((f: any) => f?.title?.trim() || f?.desc?.trim())
     : [
       { title: 'Obstetrics & Maternity', desc: 'Antenatal care, normal and painless deliveries' },
       { title: 'Advanced Laparoscopy', desc: 'Keyhole surgery for cysts, fibroids, & hysterectomy' },
@@ -118,10 +123,10 @@ export default async function HomePage() {
       { title: 'FOGSI Sonography', desc: 'In-clinic high-resolution pelvic ultrasound' },
     ];
 
-  const careStats = (careStatsSection?.settings?.stats && careStatsSection.settings.stats.length > 0)
-    ? careStatsSection.settings.stats
-    : (aboutSettings.stats && aboutSettings.stats.length > 0)
-      ? aboutSettings.stats
+  const careStats = Array.isArray(careStatsSection?.settings?.stats)
+    ? careStatsSection.settings.stats.filter((s: any) => s?.value?.trim() || s?.label?.trim())
+    : Array.isArray(aboutSettings.stats)
+      ? aboutSettings.stats.filter((s: any) => s?.value?.trim() || s?.label?.trim())
       : [
         { value: '10+', label: 'Years Experience', desc: 'Obstetrics & Gynec' },
         { value: `${featuredServices.length || 14}`, label: 'Specialities', desc: 'Antenatal to Surgery' },
@@ -152,12 +157,17 @@ export default async function HomePage() {
     },
   ];
 
-  const qualityStandards = (whyChooseSection?.settings?.items && whyChooseSection.settings.items.length > 0)
-    ? whyChooseSection.settings.items
+  const qualityStandards = Array.isArray(whyChooseSection?.settings?.items)
+    ? whyChooseSection.settings.items.filter((i: any) => i?.title?.trim() || i?.desc?.trim())
     : defaultQualityStandards;
 
-  const founderQuote = aboutSettings.quote || 'Every woman deserves clinical expertise delivered with unhurried listening, dignity, and warmth.';
-  const founderQuoteAuthor = aboutSettings.quoteAuthor || 'Dr. Kairavi Yagnik & Dr. Rut Shah';
+  const founderQuote = aboutSection ? (aboutSettings.quote?.trim() || '') : 'Every woman deserves clinical expertise delivered with unhurried listening, dignity, and warmth.';
+  const founderQuoteAuthor = aboutSection ? (aboutSettings.quoteAuthor?.trim() || '') : 'Dr. Kairavi Yagnik & Dr. Rut Shah';
+  const aboutBadgeText = aboutSection ? (aboutSection.badgeText?.trim() || '') : 'Centre of Excellence in Women\'s Health';
+  const aboutTitle = getSectionTitle('about_clinic', 'Complete Healthcare for Every Stage of Womanhood');
+  const aboutSubtitle = aboutSection
+    ? (aboutSection.subtitle?.trim() ?? aboutSettings.description?.trim() ?? '')
+    : 'Matruka — Complete Care for Her is an empathetic, specialized women’s healthcare clinic located in Solaris Cure on VIP Road, Surat. Established with the clinical leadership of Dr. Kairavi Yagnik and Dr. Rut Shah, our mission is to deliver evidence-based, respectful, and joyful care from pre-conception through delivery and beyond.';
 
   return (
     <div className="space-y-0 text-slate-800 antialiased selection:bg-brand-teal-100 selection:text-brand-teal-900">
@@ -221,30 +231,38 @@ export default async function HomePage() {
               <div className="lg:col-span-6 space-y-6">
                 <ScrollReveal animation="fade-right" duration={600}>
                   <div>
-                    <span className="inline-flex items-center gap-1.5 sm:gap-2 max-w-full text-xs font-bold uppercase tracking-wide sm:tracking-wider text-brand-teal-700 bg-brand-teal-50 px-2.5 sm:px-3 py-1 rounded-md leading-snug">
-                      <Shield className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-brand-teal-600 shrink-0" />
-                      <span>{aboutSection?.badgeText || 'Centre of Excellence in Women\'s Health'}</span>
-                    </span>
-                    <h2 className="text-xl sm:text-3xl lg:text-4xl font-bold font-heading text-brand-slate-900 mt-2 leading-snug">
-                      {getSectionTitle('about_clinic', 'Complete Healthcare for Every Stage of Womanhood')}
-                    </h2>
+                    {aboutBadgeText && (
+                      <span className="inline-flex items-center gap-1.5 sm:gap-2 max-w-full text-xs font-bold uppercase tracking-wide sm:tracking-wider text-brand-teal-700 bg-brand-teal-50 px-2.5 sm:px-3 py-1 rounded-md leading-snug">
+                        <Shield className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-brand-teal-600 shrink-0" />
+                        <span>{aboutBadgeText}</span>
+                      </span>
+                    )}
+                    {aboutTitle && (
+                      <h2 className="text-xl sm:text-3xl lg:text-4xl font-bold font-heading text-brand-slate-900 mt-2 leading-snug">
+                        {aboutTitle}
+                      </h2>
+                    )}
                   </div>
 
-                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed mt-4">
-                    {aboutSection?.subtitle ||
-                      aboutSettings.description ||
-                      'Matruka — Complete Care for Her is an empathetic, specialized women’s healthcare clinic located in Solaris Cure on VIP Road, Surat. Established with the clinical leadership of Dr. Kairavi Yagnik and Dr. Rut Shah, our mission is to deliver evidence-based, respectful, and joyful care from pre-conception through delivery and beyond.'}
-                  </p>
+                  {aboutSubtitle && (
+                    <p className="text-sm sm:text-base text-slate-600 leading-relaxed mt-4">
+                      {aboutSubtitle}
+                    </p>
+                  )}
 
                   {/* Founder Quote Card */}
-                  <div className="mt-5 rounded-2xl bg-white p-4 sm:p-5 border-l-4 border-brand-teal-600 shadow-[0_4px_20px_rgba(4,150,172,0.06)] border-y border-r border-slate-100">
-                    <p className="text-xs sm:text-sm text-slate-700 italic leading-relaxed">
-                      &ldquo;{founderQuote}&rdquo;
-                    </p>
-                    <p className="text-xs font-bold text-brand-teal-700 mt-2">
-                      — {founderQuoteAuthor}
-                    </p>
-                  </div>
+                  {founderQuote && (
+                    <div className="mt-5 rounded-2xl bg-white p-4 sm:p-5 border-l-4 border-brand-teal-600 shadow-[0_4px_20px_rgba(4,150,172,0.06)] border-y border-r border-slate-100">
+                      <p className="text-xs sm:text-sm text-slate-700 italic leading-relaxed">
+                        &ldquo;{founderQuote}&rdquo;
+                      </p>
+                      {founderQuoteAuthor && (
+                        <p className="text-xs font-bold text-brand-teal-700 mt-2">
+                          — {founderQuoteAuthor}
+                        </p>
+                      )}
+                    </div>
+                  )}
                 </ScrollReveal>
 
                 {/* 4 Pillars Grid with sleek iconography */}

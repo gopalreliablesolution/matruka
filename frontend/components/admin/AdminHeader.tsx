@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
   Menu,
+  PanelLeft,
   ExternalLink,
   LogOut,
   ChevronDown,
@@ -14,12 +15,16 @@ import { useAuth } from '@/lib/AuthContext';
 
 interface AdminHeaderProps {
   onToggleSidebar: () => void;
+  onToggleCollapse?: () => void;
+  sidebarCollapsed?: boolean;
   title?: string;
   subtitle?: string;
 }
 
 export default function AdminHeader({
   onToggleSidebar,
+  onToggleCollapse,
+  sidebarCollapsed = false,
   title = 'Dashboard',
   subtitle = 'MatruKa CMS control center',
 }: AdminHeaderProps) {
@@ -69,6 +74,18 @@ export default function AdminHeader({
           >
             <Menu size={20} />
           </button>
+
+          {onToggleCollapse && (
+            <button
+              type="button"
+              onClick={onToggleCollapse}
+              className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#DDE6E8] bg-white text-[#637C85] shadow-xs transition hover:border-primary/30 hover:bg-primary-light/20 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 lg:inline-flex"
+              aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+              title={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+            >
+              <PanelLeft size={18} />
+            </button>
+          )}
 
           <div className="min-w-0">
             <div className="flex items-center gap-2">

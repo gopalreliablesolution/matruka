@@ -2,6 +2,9 @@ import React from 'react';
 import { BACKEND_URL } from '@/lib/api';
 import FAQSection from '@/components/FAQSection';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 async function getFaqsData() {
   try {
     const res = await fetch(`${BACKEND_URL}/api/v1/public/faqs`, {

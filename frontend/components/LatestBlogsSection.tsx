@@ -34,53 +34,16 @@ interface LatestBlogsSectionProps {
   blogs?: BlogPostData[];
 }
 
-const DEFAULT_BLOGS: BlogPostData[] = [
-  {
-    title: 'Essential Antenatal Tests & Ultrasound Scans: A Trimester Guide',
-    slug: 'essential-antenatal-tests-ultrasound-scans',
-    excerpt:
-      'Understanding why NT scans, anomaly detection, and growth Doppler are crucial during your pregnancy journey for maternal and fetal safety.',
-    author: 'Dr. Kairavi Yagnik',
-    category: 'Pregnancy Care',
-    publishedAt: new Date().toISOString(),
-    readTime: '5 min read',
-    featuredImage: '/images/blogs/antenatal-guide.jpg',
-  },
-  {
-    title: 'Painless Delivery (Epidural Analgesia): Myths vs. Facts',
-    slug: 'painless-delivery-epidural-myths-facts',
-    excerpt:
-      'Everything expecting mothers should know about pain relief during labor, epidural safety, and maintaining full control during birth.',
-    author: 'Dr. Rut Shah',
-    category: 'Childbirth',
-    publishedAt: new Date().toISOString(),
-    readTime: '4 min read',
-    featuredImage: '/images/blogs/painless-delivery.jpg',
-  },
-  {
-    title: 'Advanced Gynec Laparoscopy: Benefits of Keyhole Surgery',
-    slug: 'advanced-gynec-laparoscopy-benefits',
-    excerpt:
-      'How minimally invasive 3D laparoscopic techniques enable faster healing, minimal scarring, and quick recovery for ovarian cysts and fibroids.',
-    author: 'Dr. Rut Shah',
-    category: 'Laparoscopic Surgery',
-    publishedAt: new Date().toISOString(),
-    readTime: '6 min read',
-    featuredImage: '/images/blogs/laparoscopy-guide.jpg',
-  },
-];
-
 export default function LatestBlogsSection({
-  badgeText = 'BLOGS',
-  title = 'Doctor-Authored Health Blogs & Tips',
-  subtitle = 'Evidence-based advice on trimester wellness, gynaecological health, and post-delivery care written directly by our clinic specialists in Surat.',
-  btnText = 'Explore All Health Blogs',
+  badgeText = '',
+  title = '',
+  subtitle = '',
+  btnText = '',
   btnLink = '/blog',
   blogs = [],
 }: LatestBlogsSectionProps) {
-  const displayBlogs = (
-    blogs && blogs.length > 0 ? blogs.slice(0, 3) : DEFAULT_BLOGS
-  ).map(parseBlogItem);
+  if (!Array.isArray(blogs) || blogs.length === 0) return null;
+  const displayBlogs = blogs.slice(0, 3).map(parseBlogItem);
 
   return (
     <section className="py-12 sm:py-16 lg:py-20 bg-white border-t border-slate-100 relative">
@@ -152,10 +115,12 @@ export default function LatestBlogsSection({
                           </span>
                         )}
                         <div className="flex items-center gap-3 text-xs text-slate-500">
-                          <span className="flex items-center gap-1">
-                            <User className="w-3.5 h-3.5 text-brand-teal-600" />
-                            <span>{b.author || 'Dr. Kairavi Yagnik'}</span>
-                          </span>
+                          {b.author?.trim() && (
+                            <span className="flex items-center gap-1">
+                              <User className="w-3.5 h-3.5 text-brand-teal-600" />
+                              <span>{b.author}</span>
+                            </span>
+                          )}
                           {b.readTime && (
                             <span className="flex items-center gap-1">
                               <Clock className="w-3.5 h-3.5 text-slate-400" />
@@ -205,10 +170,12 @@ export default function LatestBlogsSection({
 
                       <div className="p-5 space-y-2.5">
                         <div className="flex items-center gap-3 text-xs text-slate-500">
-                          <span className="flex items-center gap-1">
-                            <User className="w-3 h-3 text-brand-teal-600" />
-                            <span>{b.author || 'Dr. Kairavi Yagnik'}</span>
-                          </span>
+                          {b.author?.trim() && (
+                            <span className="flex items-center gap-1">
+                              <User className="w-3 h-3 text-brand-teal-600" />
+                              <span>{b.author}</span>
+                            </span>
+                          )}
                           {b.readTime && (
                             <span className="flex items-center gap-1">
                               <Clock className="w-3 h-3 text-slate-400" />

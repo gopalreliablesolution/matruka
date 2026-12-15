@@ -38,24 +38,35 @@ export const menuItems: SidebarItem[] = [
     icon: LayoutDashboard,
   },
   {
-    name: 'Patient Consultations',
+    name: 'Enquiries & Reviews',
     icon: Calendar,
     subLinks: [
       { name: 'Appointments & Leads', href: '/admin/appointments' },
-      { name: 'Patient Reviews & Feedback', href: '/admin/testimonials' },
+      { name: 'Newsletter Subscribers', href: '/admin/newsletter' },
+      { name: 'Patient Reviews', href: '/admin/testimonials' },
     ],
   },
   {
-    name: 'Clinical Team & Care',
+    name: 'Hospital & Clinical',
     icon: Stethoscope,
     subLinks: [
       { name: 'Doctors & Credentials', href: '/admin/doctors' },
       { name: '14 Core Specialities', href: '/admin/services' },
-      { name: 'Hospital Facilities & OT', href: '/admin/facilities' },
+      { name: 'Facilities & OT', href: '/admin/facilities' },
+      { name: 'Hospital Locations', href: '/admin/hospital-locations' },
     ],
   },
   {
-    name: 'Content & Media',
+    name: 'Pages & Navigation',
+    icon: Globe,
+    subLinks: [
+      { name: 'Homepage Builder', href: '/admin/homepage' },
+      { name: 'Pages & Policy', href: '/admin/pages' },
+      { name: 'Header & Footer Menus', href: '/admin/menus' },
+    ],
+  },
+  {
+    name: 'Media & Content',
     icon: FileText,
     subLinks: [
       { name: 'Banners & Hero Sliders', href: '/admin/banners' },
@@ -63,26 +74,15 @@ export const menuItems: SidebarItem[] = [
       { name: 'Photo Gallery & Rooms', href: '/admin/gallery' },
       { name: 'Pregnancy Blogs & Guides', href: '/admin/blogs' },
       { name: 'Patient Clinical FAQs', href: '/admin/faqs' },
-    ],
-  },
-  {
-    name: 'Website & CMS',
-    icon: Globe,
-    subLinks: [
-      { name: 'Hospital Locations', href: '/admin/hospital-locations' },
-      { name: 'Newsletter Subscribers', href: '/admin/newsletter' },
-      { name: 'Homepage Sections', href: '/admin/homepage' },
-      { name: 'Header & Footer Menus', href: '/admin/menus' },
-      { name: 'Dynamic Pages', href: '/admin/pages' },
       { name: 'Local Media Library', href: '/admin/media' },
-      { name: 'Hospital Settings & Hours', href: '/admin/settings' },
-      { name: 'Pop-up Modal Setting', href: '/admin/settings?tab=popup' },
     ],
   },
   {
-    name: 'System & Security',
+    name: 'Settings & Security',
     icon: ShieldCheck,
     subLinks: [
+      { name: 'Hospital Settings & Hours', href: '/admin/settings' },
+      { name: 'Pop-up Modal Setting', href: '/admin/settings?tab=popup' },
       { name: 'Admin Users & Roles', href: '/admin/users', superAdminOnly: true },
       { name: 'Activity Audit Logs', href: '/admin/activity-logs' },
       // { name: 'Database Backup & Health', href: '/admin/backup' },

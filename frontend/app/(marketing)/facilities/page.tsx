@@ -3,6 +3,9 @@ import { Building2, ShieldCheck, CheckCircle2, Phone } from 'lucide-react';
 import { BACKEND_URL, resolveImageUrl } from '@/lib/api';
 import SafeImage from '@/components/SafeImage';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 async function getFacilitiesData() {
   try {
     const res = await fetch(`${BACKEND_URL}/api/v1/public/facilities`, {

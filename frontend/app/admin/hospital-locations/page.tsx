@@ -15,7 +15,6 @@ import {
   ExternalLink,
 } from 'lucide-react';
 import { adminApi } from '@/lib/api';
-import Breadcrumb from '@/components/admin/Breadcrumb';
 import ConfirmModal from '@/components/admin/ConfirmModal';
 import toast from 'react-hot-toast';
 
@@ -208,13 +207,6 @@ export default function AdminHospitalLocationsPage() {
 
   return (
     <div className="space-y-6">
-      <Breadcrumb
-        items={[
-          { label: 'Admin', href: '/admin' },
-          { label: 'Hospital Locations & Contact' },
-        ]}
-      />
-
       {/* Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
         <div>
