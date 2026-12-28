@@ -793,6 +793,74 @@ export default function AdminHomepagePage() {
                             placeholder="Badge (e.g. Planning Stage)"
                           />
                         </div>
+                        <div className="space-y-1.5 pt-1">
+                          <div className="flex items-center justify-between">
+                            <span className="text-[11px] font-semibold text-slate-600 uppercase tracking-wide">
+                              Key Clinical Inclusions (Highlights)
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const updated = [...(editingSection.settings?.stages || [])];
+                                const highlights = Array.isArray(updated[sIdx]?.highlights)
+                                  ? [...updated[sIdx].highlights]
+                                  : [];
+                                highlights.push('');
+                                updated[sIdx] = { ...updated[sIdx], highlights };
+                                setEditingSection({
+                                  ...editingSection,
+                                  settings: { ...editingSection.settings, stages: updated },
+                                });
+                              }}
+                              className="text-[11px] font-semibold text-brand-teal-700 hover:text-brand-teal-800"
+                            >
+                              + Add Point
+                            </button>
+                          </div>
+                          {(Array.isArray(stg.highlights) ? stg.highlights : []).map(
+                            (point: string, hIdx: number) => (
+                              <div key={hIdx} className="flex gap-1.5">
+                                <input
+                                  type="text"
+                                  value={point || ''}
+                                  onChange={(e) => {
+                                    const updated = [...(editingSection.settings?.stages || [])];
+                                    const highlights = Array.isArray(updated[sIdx]?.highlights)
+                                      ? [...updated[sIdx].highlights]
+                                      : [];
+                                    highlights[hIdx] = e.target.value;
+                                    updated[sIdx] = { ...updated[sIdx], highlights };
+                                    setEditingSection({
+                                      ...editingSection,
+                                      settings: { ...editingSection.settings, stages: updated },
+                                    });
+                                  }}
+                                  className="flex-1 px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg bg-white"
+                                  placeholder={`Highlight ${hIdx + 1}`}
+                                />
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    const updated = [...(editingSection.settings?.stages || [])];
+                                    const highlights = (Array.isArray(updated[sIdx]?.highlights)
+                                      ? updated[sIdx].highlights
+                                      : []
+                                    ).filter((_: string, i: number) => i !== hIdx);
+                                    updated[sIdx] = { ...updated[sIdx], highlights };
+                                    setEditingSection({
+                                      ...editingSection,
+                                      settings: { ...editingSection.settings, stages: updated },
+                                    });
+                                  }}
+                                  className="px-2 py-1 text-xs text-rose-600 hover:bg-rose-50 border border-slate-200 rounded-lg bg-white"
+                                  title="Remove point"
+                                >
+                                  ×
+                                </button>
+                              </div>
+                            )
+                          )}
+                        </div>
                       </div>
                     ))}
                   </div>

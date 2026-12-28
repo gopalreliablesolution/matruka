@@ -86,32 +86,28 @@ export default function MaternityCarePathway({
                 key={idx}
                 type="button"
                 onClick={() => setActiveTab(idx)}
-                className={`p-3.5 sm:p-4 rounded-2xl text-left border transition-all duration-200 cursor-pointer flex flex-col justify-between gap-2 ${
-                  isActive
-                    ? 'bg-brand-teal-600 text-white border-brand-teal-600 shadow-[0_6px_20px_rgba(4,150,172,0.25)] sm:scale-[1.02]'
-                    : 'bg-white hover:bg-slate-50 text-slate-700 border-slate-200/90'
-                }`}
+                className={`p-3.5 sm:p-4 rounded-2xl text-left border transition-all duration-200 cursor-pointer flex flex-col justify-between gap-2 ${isActive
+                  ? 'bg-brand-teal-600 text-white border-brand-teal-600 shadow-[0_6px_20px_rgba(4,150,172,0.25)] sm:scale-[1.02]'
+                  : 'bg-white hover:bg-slate-50 text-slate-700 border-slate-200/90'
+                  }`}
               >
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <span
-                    className={`text-xs font-bold px-2.5 py-0.5 rounded-md whitespace-nowrap shrink-0 ${
-                      isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'
-                    }`}
+                    className={`text-xs font-bold px-2.5 py-0.5 rounded-md whitespace-nowrap shrink-0 ${isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'
+                      }`}
                   >
                     Step {stg.step}
                   </span>
                   <span
-                    className={`text-xs font-medium ${
-                      isActive ? 'text-teal-100' : 'text-slate-500'
-                    }`}
+                    className={`text-xs font-medium ${isActive ? 'text-teal-100' : 'text-slate-500'
+                      }`}
                   >
                     {stg.duration}
                   </span>
                 </div>
                 <h3
-                  className={`text-sm font-bold leading-snug ${
-                    isActive ? 'text-white' : 'text-brand-slate-900'
-                  }`}
+                  className={`text-sm font-bold leading-snug ${isActive ? 'text-white' : 'text-brand-slate-900'
+                    }`}
                 >
                   {stg.stageName}
                 </h3>
@@ -202,10 +198,10 @@ export default function MaternityCarePathway({
                 </div>
 
                 <div className="space-y-2 pt-1">
-                  <div className="flex items-center gap-2 text-xs text-slate-600">
+                  {/* <div className="flex items-center gap-2 text-xs text-slate-600">
                     <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
                     <span>Personally performed by Dr. Kairavi Yagnik & Dr. Rut Shah</span>
-                  </div>
+                  </div> */}
                   <div className="flex items-center gap-2 text-xs text-slate-600">
                     <Heart className="w-4 h-4 text-rose-500 shrink-0" />
                     <span>Unhurried listening, compassionate answers to every question</span>
